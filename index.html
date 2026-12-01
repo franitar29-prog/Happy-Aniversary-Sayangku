@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Anniversary — Sayangkuu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <!-- Bilah Atas: Navigasi Halaman, Pemutar Musik, & Tombol Edit -->
+  <header class="top-bar" aria-label="Navigasi dan Kontrol">
+    <nav class="page-nav" aria-label="Navigasi halaman anniversary">
+      <button type="button" class="nav-pill is-active" data-goto="1" aria-current="page">
+        <span class="nav-num">1</span>
+        <span class="nav-label">Cover</span>
+      </button>
+      <button type="button" class="nav-pill" data-goto="2">
+        <span class="nav-num">2</span>
+        <span class="nav-label">Surat</span>
+      </button>
+      <button type="button" class="nav-pill" data-goto="3">
+        <span class="nav-num">3</span>
+        <span class="nav-label">Penutup</span>
+      </button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="music-bar" role="region" aria-label="Pemutar musik latar">
+        <button type="button" id="musicToggleBtn" class="icon-btn music-btn" aria-label="Putar musik latar">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z" fill="currentColor"/>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="music-meta">
+          <span class="music-status" id="musicStatusText">Musik Siap</span>
+          <span class="music-title" id="musicTitleDisplay">Instrumen Ndoro Ayu</span>
+        </div>
+        <button type="button" id="quickMp3Btn" class="music-change-btn" title="Pilih file MP3 dari perangkat">
+          Pilih MP3
+        </button>
+        <input type="file" id="quickMp3Input" accept="audio/*" hidden>
+        <button type="button" id="quickMusicEditBtn" class="music-change-btn music-edit-subtle" title="Pengaturan Lagu" aria-label="Pengaturan lagu latar">
+          Edit Lagu
+        </button>
+      </div>
+
+      <button type="button" id="openEditorBtn" class="edit-trigger-btn" command="show-modal" commandfor="editorDialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/>
+        </svg>
+        <span>Edit Konten</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="appMain" class="pages-stage">
+    <!-- ==================== HALAMAN 1: COVER / TAMPILAN AWAL ==================== -->
+    <section id="page-1" class="page-view is-active" aria-labelledby="p1-title">
+      <div class="cover-layout">
+        <div class="cover-photo-frame">
+          <img id="p1-photo-img" src="assets/cover.svg" alt="Foto cover pasangan anniversary">
+          <div class="photo-corner-ornament" aria-hidden="true"></div>
+        </div>
+
+        <div class="cover-content">
+          <span id="p1-badge" class="eyebrow-badge">Happy Anniversary Sayangkuu</span>
+          <h1 id="p1-title" class="display-title">1 Tahun 9 Bulan Penuh Cinta & Cerita</h1>
+          <p id="p1-couple" class="couple-names">Sayangkuu</p>
+          <p id="p1-date" class="special-date">02 Desember 2026</p>
+          <p id="p1-subtitle" class="cover-subtitle">
+            Terima kasih Sayang telah menjadi rumah paling hangat di setiap langkah perjalananku.
+          </p>
+
+          <div class="cover-cta-row">
+            <button type="button" id="coverNextBtn" class="primary-btn" data-goto="2">
+              <span id="p1-btn-text">Buka Surat Cinta</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: KATA-KATA + FOTO DI AKHIR ==================== -->
+    <section id="page-2" class="page-view" aria-labelledby="p2-heading" hidden>
+      <div class="letter-container">
+        <article class="letter-card">
+          <header class="letter-header">
+            <span id="p2-eyebrow" class="eyebrow-text">Catatan Dari Hati</span>
+            <h2 id="p2-heading" class="section-title">Untuk Seseorang yang Selalu Kusayang,</h2>
+          </header>
+
+          <div id="p2-message" class="letter-body"></div>
+
+          <p id="p2-signature" class="letter-signature">Dengan seluruh cintaku, Selamanya milikmu.</p>
+
+          <figure class="letter-photo-block">
+            <div class="letter-photo-frame">
+              <img id="p2-photo-img" src="assets/kenangan.svg" alt="Foto kenangan di akhir surat">
+            </div>
+            <figcaption id="p2-photo-caption" class="photo-caption">
+              Momen ini tidak hanya kusimpan di dalam hati,tetapi ku ingat selalu hingga masa nanti
+            </figcaption>
+          </figure>
+        </article>
+
+        <nav class="page-footer-nav" aria-label="Navigasi halaman surat">
+          <button type="button" class="secondary-btn" data-goto="1">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/>
+            </svg>
+            <span>Kembali ke Cover</span>
+          </button>
+
+          <button type="button" class="primary-btn" data-goto="3">
+            <span>Lanjut ke Halaman 3</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z" fill="currentColor"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 3: FULL FOTO + KATA-KATA ROMANTIS ==================== -->
+    <section id="page-3" class="page-view page-fullbleed" aria-labelledby="p3-quote" hidden>
+      <div class="fullbleed-media">
+        <img id="p3-photo-bg" class="fullbleed-bg-blur" src="assets/penutup.svg" alt="" aria-hidden="true">
+        <img id="p3-photo-img" class="fullbleed-main-img" src="assets/penutup.svg" alt="Foto penuh halaman penutup romantis">
+        <div class="fullbleed-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="fullbleed-overlay">
+        <div class="romantic-quote-box">
+          <span id="p3-eyebrow" class="eyebrow-badge eyebrow-light">Selamanya Kita</span>
+          <blockquote id="p3-quote" class="fullbleed-quote">
+            “Di antara jutaan kemungkinan di dunia ini, bertemu dan mencintaimu adalah takdir terindah yang pernah terjadi dalam hidupku.”
+          </blockquote>
+          <p id="p3-subquote" class="fullbleed-subquote">
+            Selamat hari jadi, sayang. Mari kita tulis ribuan bab indah berikutnya bersama.
+          </p>
+        </div>
+
+        <nav class="page-footer-nav fullbleed-nav" aria-label="Navigasi halaman penutup">
+          <button type="button" class="glass-btn" data-goto="2">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/>
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button type="button" class="glass-btn glass-btn-accent" data-goto="1">
+            <span>Ulangi dari Awal</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DIALOG EDITOR KONTEN ==================== -->
+  <dialog id="editorDialog" class="editor-dialog" closedby="any" aria-labelledby="editorDialogTitle">
+    <div class="editor-shell">
+      <header class="editor-header">
+        <div>
+          <h1 id="editorDialogTitle">Kustomisasi Anniversary</h1>
+          <p class="editor-desc">Ubah foto, kata-kata, dan lagu sesuai keinginan Anda. Perubahan langsung tampil!</p>
+        </div>
+        <button type="button" id="closeEditorBtn" class="dialog-close-btn" command="close" commandfor="editorDialog" aria-label="Tutup panel edit">
+          &times;
+        </button>
+      </header>
+
+      <form id="editorForm" class="editor-body">
+        <!-- Bagian Lagu -->
+        <fieldset class="editor-group" id="editorMusicGroup">
+          <legend>Lagu / Musik Latar</legend>
+          <label class="field">
+            <span>Judul Lagu</span>
+            <input type="text" id="in-music-title" placeholder="Contoh: Instrumen Ndoro Ayu" autofocus>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Pilih File Lagu (MP3 / WAV / OGG)</span>
+              <input type="file" id="in-music-file" accept="audio/*">
+            </label>
+            <label class="field">
+              <span>Atau URL / Path File Lagu</span>
+              <input type="text" id="in-music-url" placeholder="assets/ndoro-ayu.mp3 atau https://...">
+            </label>
+          </div>
+          <div class="inline-actions">
+            <button type="button" id="useBuiltinMelodyBtn" class="small-outline-btn">
+              Pakai Instrumen Ndoro Ayu Bawaan
+            </button>
+            <span class="hint-text" id="musicFileHint">Instrumen bawaan aktif jika kolom file/URL kosong.</span>
+          </div>
+        </fieldset>
+
+        <!-- Bagian Halaman 1 -->
+        <fieldset class="editor-group">
+          <legend>Halaman 1 — Cover / Tampilan Awal</legend>
+          <div class="field-row">
+            <label class="field">
+              <span>Label Atas</span>
+              <input type="text" id="in-p1-badge">
+            </label>
+            <label class="field">
+              <span>Tanggal Spesial</span>
+              <input type="text" id="in-p1-date">
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>Judul Cover</span>
+              <input type="text" id="in-p1-title">
+            </label>
+            <label class="field">
+              <span>Nama Pasangan</span>
+              <input type="text" id="in-p1-couple">
+            </label>
+          </div>
+          <label class="field">
+            <span>Kalimat Pembuka</span>
+            <textarea id="in-p1-subtitle" rows="2"></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Teks Tombol Lanjut</span>
+              <input type="text" id="in-p1-btntext">
+            </label>
+            <label class="field">
+              <span>Ganti Foto Cover</span>
+              <input type="file" id="in-p1-photo-file" accept="image/*">
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Bagian Halaman 2 -->
+        <fieldset class="editor-group">
+          <legend>Halaman 2 — Kata-Kata &amp; Foto Akhir</legend>
+          <div class="field-row">
+            <label class="field">
+              <span>Label Kecil</span>
+              <input type="text" id="in-p2-eyebrow">
+            </label>
+            <label class="field">
+              <span>Sapaan / Judul Surat</span>
+              <input type="text" id="in-p2-heading">
+            </label>
+          </div>
+          <label class="field">
+            <span>Kata-Kata / Isi Surat</span>
+            <textarea id="in-p2-message" rows="5"></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Penutup / Tanda Tangan</span>
+              <input type="text" id="in-p2-signature">
+            </label>
+            <label class="field">
+              <span>Ganti Foto Akhir Halaman 2</span>
+              <input type="file" id="in-p2-photo-file" accept="image/*">
+            </label>
+          </div>
+          <label class="field">
+            <span>Keterangan Foto Halaman 2</span>
+            <input type="text" id="in-p2-caption">
+          </label>
+        </fieldset>
+
+        <!-- Bagian Halaman 3 -->
+        <fieldset class="editor-group">
+          <legend>Halaman 3 — Full Foto &amp; Kata Romantis</legend>
+          <div class="field-row">
+            <label class="field">
+              <span>Label Atas</span>
+              <input type="text" id="in-p3-eyebrow">
+            </label>
+            <label class="field">
+              <span>Ganti Foto Full Layar</span>
+              <input type="file" id="in-p3-photo-file" accept="image/*">
+            </label>
+          </div>
+          <label class="field">
+            <span>Kata-Kata Romantis Utama</span>
+            <textarea id="in-p3-quote" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>Kalimat Penutup Tambahan</span>
+            <input type="text" id="in-p3-subquote">
+          </label>
+        </fieldset>
+      </form>
+
+      <footer class="editor-footer">
+        <div class="footer-left-actions">
+          <button type="button" id="resetDefaultBtn" class="danger-outline-btn">Reset Default</button>
+          <button type="button" id="exportConfigBtn" class="small-outline-btn" title="Unduh config.js untuk disimpan permanen">
+            Download config.js
+          </button>
+        </div>
+        <button type="button" id="doneEditBtn" class="primary-btn compact-btn" command="close" commandfor="editorDialog">
+          Selesai &amp; Lihat Hasil
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <audio id="bgAudio" loop preload="metadata"></audio>
+
+  <script src="config.js?v=3"></script>
+  <script src="audio-melody.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
